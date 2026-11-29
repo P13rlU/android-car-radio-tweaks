@@ -17,6 +17,11 @@ iMotor internals used below are in [docs/imotor.md](../../docs/imotor.md).
 - Settings > Vehicle settings > **Lamp detection** turned on: the screen uses a separate night brightness while
   the headlights are on (set it once with the lights on). Side effect: the touch-key backlight is only on with the
   headlights.
+- Settings > Vehicle settings > **Brake detection** turned off: the unit gets no parking-brake signal, so video
+  was blocked even when parked.
+- Boot logo: a 1280x720 picture put in `/sdcard/logo/` and picked in Settings > Display > Boot Logo, which writes
+  the Android and bootloader logos to `/bootlogo/config/logo_data/`. Static pictures only: the boot animation
+  paths (`/bootlogo/config/bootanimation.zip`) are not writable without root.
 - Installed from [`tools/`](../../tools):
   - [`imotor-statusbar`](../../tools/imotor-statusbar): battery voltage in the status bar, and a
     **Clear notifications** icon (the notification shade of this firmware does not open).

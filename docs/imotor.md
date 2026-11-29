@@ -14,15 +14,17 @@ The car settings live in their own provider, next to Android's:
 
 ```sh
 adb shell content call --uri content://isettings --method GET_global --arg colorful_light_mode
-adb shell content call --uri content://isettings --method PUT_global --arg colorful_light_mode --extra value:s:1
+adb shell content insert --uri content://isettings/global --bind name:s:colorful_light_mode --bind value:s:1
 adb shell content query --uri content://isettings/global          # everything
 ```
 
-`GET_system` / `PUT_system` reach the system table.
+`GET_system` and `content://isettings/system` reach the system table. Write with `content insert`: `PUT_global`
+fails from the shell (the provider needs a calling package and the shell passes none).
 
 | Key | Table | Meaning |
 |---|---|---|
 | `vehicle_signal_ill_detect` | global | Settings > Vehicle settings > Lamp detection. 1 = follow the headlights |
+| `vehicle_signal_brake_detect` | global | Settings > Vehicle settings > Brake detection. 1 = video only with the parking brake signal; 0 = always |
 | `imt_screen_brightness_setting_day` / `_night` | system | Brightness used with the headlights off / on |
 | `colorful_light_enabled` / `colorful_light_mode` | global | Settings > Display > Colorful Light. Mode 0 auto, 1 red, 2 green, 3 yellow, 4 blue, 5 purple, 6 cyan, 7 white |
 
