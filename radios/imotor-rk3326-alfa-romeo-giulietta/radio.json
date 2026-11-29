@@ -1,0 +1,9 @@
+{
+  "radio": "iMotor head unit, Rockchip RK3326 (board TP100), 4 cores, 3 GB RAM (reports 4), 64 GB",
+  "car": "Alfa Romeo Giulietta 2011",
+  "android": "11 (reports 15)",
+  "mainui": null,
+  "firmware": "iMotor, build RD2A.211001.002.V1.09.01-20250907, config SXD_026_251027_V1.0.001",
+  "works": ["battery voltage in the status bar", "clear notifications icon", "developer options shortcut", "night brightness from the CAN headlights"],
+  "notes": "Panel 1280x720 at 160 dpi; ADB through wireless debugging; CAN box Raise FIAT-RZ; no MainUI, so the companion app does not apply"
+}

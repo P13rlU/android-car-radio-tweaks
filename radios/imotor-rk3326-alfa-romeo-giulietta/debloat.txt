@@ -1,0 +1,24 @@
+# iMotor head unit, Rockchip RK3326 (board TP100), Android 11, build RD2A.211001.002.V1.09.01-20250907
+# Config SXD_026_251027_V1.0.001, CAN box FIAT-RZ-52-0012.212.04-HSE (Raise)
+# Disabled with: pm disable-user --user 0 <package> on 2026-11-29. Radio, Bluetooth, CAN, launcher and settings kept working.
+# Already disabled at the factory (left alone): com.android.phone, com.android.providers.telephony, com.clw.point,
+# com.example.imotor.tempdemo, com.imotor.ambient.light, com.imotor.fan, com.imotor.videoin
+
+# Chinese cloud services (server names found in the APKs)
+com.txznet.txz                               # TXZ voice assistant core: tsp.txzing.com, api.roadstarai.com
+com.txznet.aipal                             # TXZ, one of the two "PODOFO" icons: abroad.txzing.com, register.txzing.com
+com.txznet.smartadapter                      # TXZ, the other "PODOFO" icon: tsp.txzing.com. Persistent: runs until the next reboot
+com.carletter.car                            # CarLetter: cms.carletter.cn
+
+# Not needed in the car
+com.android.inputmethod.pinyin               # Chinese keyboard
+com.imotor.help                              # manual
+com.ms.ms2160                                # driver app for a USB TV-out adapter. Persistent: runs until the next reboot
+com.adobe.reader
+com.android.soundrecorder
+com.google.android.googlequicksearchbox      # Google app ("Voice Search")
+
+# Left enabled on purpose:
+# com.imotor.ams (AMSCore). Its DeviceInfoService posts the eMMC CID, firmware/MCU/CAN versions and screen to
+# www.imotoros.com.cn:8081 whenever a network is up. The same app runs USB firmware updates and a TTS engine,
+# and the shell cannot disable one component of it. A unit that is never on Wi-Fi sends nothing.
