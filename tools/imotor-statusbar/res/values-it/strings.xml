@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tensione batteria</string>
+    <string name="title">Batteria %1$s V</string>
+    <string name="clear">Cancella notifiche</string>
+    <string name="not_enabled">Prima attiva il lettore notifiche (vedi README)</string>
+</resources>

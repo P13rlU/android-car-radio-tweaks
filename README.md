@@ -1,6 +1,6 @@
 # Android car radio tweaks
 
-Notes, a debloat list and a small companion app for the cheap Chinese Android head units that run the
+Notes, debloat lists and small apps for the cheap Chinese Android head units. Most of it is for units that run the
 **TS / forfan firmware**: the ones whose radio, Bluetooth, CAN bus and settings all live in one system app,
 `com.ts.MainUI`.
 
@@ -24,6 +24,9 @@ adb shell getprop | grep forfan                 # forfan.* properties: same firm
 ```
 
 Units tested so far are in [`radios/`](radios/). Yours not there? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**iMotor units** (`adb shell pm list packages com.imotor.` prints a list) are a different firmware: the companion
+app does not work on them, but the [tools](tools/) and [docs/imotor.md](docs/imotor.md) do.
 
 ## The companion app
 
@@ -90,10 +93,21 @@ grep -v '^#' radios/<unit>/debloat.txt | cut -d'#' -f1 | xargs -n1 adb shell pm 
 
 Undo one: `adb shell pm enable <package>`.
 
+## Tools
+
+Two more small apps in [`tools/`](tools/):
+
+- **dev-options**: a Developer options icon, for firmwares that hide the entry or ask for a code. Any firmware.
+- **imotor-statusbar**: the car battery voltage in the status bar, and a Clear notifications icon for status bars
+  whose shade does not open. iMotor firmware only.
+
 ## For developers
 
 [docs/mainui.md](docs/mainui.md) documents the MainUI binder interface (speed, radio, keys, work mode), the
 system property with the outside temperature and the factory menu, all from MainUI 1.0.75.
+
+[docs/imotor.md](docs/imotor.md) does the same for the iMotor firmware: settings provider, battery voltage,
+headlights and brightness, radio, CAN frames, telemetry and the developer options code.
 
 ## Related projects
 

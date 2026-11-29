@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Battery voltage</string>
+    <string name="title">Battery %1$s V</string>
+    <string name="clear">Clear notifications</string>
+    <string name="not_enabled">Enable the notification listener first (see README)</string>
+</resources>
